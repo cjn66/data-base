@@ -1,0 +1,7 @@
+*.tmp
+*.log
+__pycache__/
+.venv/
+.venv_realdata/
+raw/
+raw_cache/
