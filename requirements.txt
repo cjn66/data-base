@@ -1,0 +1,11 @@
+numpy>=1.26
+pandas>=2.2
+geopandas>=0.14
+shapely>=2.0
+pyproj>=3.6
+rasterio>=1.4
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+requests>=2.31
+nbformat>=5.9

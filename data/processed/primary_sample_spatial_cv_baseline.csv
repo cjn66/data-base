@@ -1,0 +1,13 @@
+﻿model,fold,n_train,n_val,RMSE_C,MAE_C,R2
+Ridge (alpha=1.0),fold_1,5425,1700,3.3029,2.653,0.5721
+Ridge (alpha=1.0),fold_2,5599,1526,2.7139,2.0005,0.5555
+Ridge (alpha=1.0),fold_3,5702,1423,4.706,3.3667,-0.1511
+Ridge (alpha=1.0),fold_4,5835,1290,2.9477,2.3257,0.5269
+Ridge (alpha=1.0),fold_5,5939,1186,2.2485,1.771,0.6931
+Ridge (alpha=1.0),pooled_oof,7125,7125,3.3194,2.4497,0.4564
+"RandomForest (n=100, max_depth=10)",fold_1,5425,1700,2.5972,1.7546,0.7354
+"RandomForest (n=100, max_depth=10)",fold_2,5599,1526,2.6566,1.761,0.574
+"RandomForest (n=100, max_depth=10)",fold_3,5702,1423,2.7259,1.8928,0.6138
+"RandomForest (n=100, max_depth=10)",fold_4,5835,1290,2.14,1.3819,0.7506
+"RandomForest (n=100, max_depth=10)",fold_5,5939,1186,1.8374,1.3256,0.7951
+"RandomForest (n=100, max_depth=10)",pooled_oof,7125,7125,2.4487,1.6447,0.7042

@@ -1,0 +1,124 @@
+{
+  "project": "城市绿地降温与人口热暴露公平性探索性空间分析（深圳真实数据重建版）",
+  "version": "v4.0-real-data",
+  "target_city": "深圳市 (Shenzhen)",
+  "reference_date": "2023-06-02",
+  "analysis_crs": "EPSG:32649 (WGS 84 / UTM Zone 49N)",
+  "vector_output_crs": "OGC:CRS84 / EPSG:4326 (WGS 84)",
+  "grid_summary": {
+    "cell_size_m": "500m × 500m (EPSG:32649)",
+    "total_cells": 9034,
+    "full_cells": 8097,
+    "edge_clipped_cells": 937,
+    "observed_lst_cells": 7136,
+    "naturally_missing_cells": 1898
+  },
+  "data_sources": {
+    "landsat_c2_l2": {
+      "product": "USGS / NASA Landsat 8 OLI/TIRS Collection 2 Level-2 Science Product",
+      "scene_id": "LC08_L2SP_122044_20230602_02_T1",
+      "wrs2_path_row": "122/044",
+      "acquisition_datetime_utc": "2023-06-02T02:51:25.555300Z",
+      "download_date": "2026-11-30",
+      "stac_item_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_122044_20230602_02_T1",
+      "spatial_resolution": "30m (SR_B4/B5/QA_PIXEL) & 100m resampled to 30m (ST_B10)",
+      "native_crs": "EPSG:32649",
+      "license": "USGS Public Domain",
+      "scaling_from_mtl": {
+        "ST_B10": "LST_C = DN * 0.00341802 + 149.0 - 273.15",
+        "SR_B4_B5": "SR = DN * 0.0000275 - 0.2; NDVI = (SR_B5 - SR_B4) / (SR_B5 + SR_B4)",
+        "QA_PIXEL_excluded_bits": "Bit 0 (Fill), Bit 1 (Dilated Cloud), Bit 2 (Cirrus), Bit 3 (Cloud), Bit 4 (Cloud Shadow), Bit 5 (Snow)",
+        "valid_pixel_threshold": 0.5
+      },
+      "local_cached_files": {
+        "MTL.txt": {
+          "path": "data/raw/landsat/LC08_L2SP_122044_20230602_02_T1/LC08_L2SP_122044_20230602_02_T1_MTL.txt",
+          "sha256": "73e5423589d47b9950b5f9ce6159052717121f787108925ec580844996fae00b"
+        },
+        "MTL.xml": {
+          "path": "data/raw/landsat/LC08_L2SP_122044_20230602_02_T1/LC08_L2SP_122044_20230602_02_T1_MTL.xml",
+          "sha256": "f0adac84e6bde9fb87657acbe0df39cf41a5cfd51ae8fdadcf642cdb8f000189"
+        },
+        "ST_B10_sz.tif": {
+          "path": "data/raw/landsat/LC08_L2SP_122044_20230602_02_T1/LC08_L2SP_122044_20230602_02_T1_ST_B10_sz.tif",
+          "sha256": "6d0babf4f36b71d09cc4bb009447e1cefd352df3650686b881eee0ccd91b8b3c"
+        },
+        "SR_B4_sz.tif": {
+          "path": "data/raw/landsat/LC08_L2SP_122044_20230602_02_T1/LC08_L2SP_122044_20230602_02_T1_SR_B4_sz.tif",
+          "sha256": "459c735ae40d8c73da112508d97ab815b94a177bde64f8985c0140417cf0906f"
+        },
+        "SR_B5_sz.tif": {
+          "path": "data/raw/landsat/LC08_L2SP_122044_20230602_02_T1/LC08_L2SP_122044_20230602_02_T1_SR_B5_sz.tif",
+          "sha256": "71b45a48bc622c123cd804ea35572cf281229f8b42bd68da970949fa14d4a96b"
+        },
+        "QA_PIXEL_sz.tif": {
+          "path": "data/raw/landsat/LC08_L2SP_122044_20230602_02_T1/LC08_L2SP_122044_20230602_02_T1_QA_PIXEL_sz.tif",
+          "sha256": "47167b949650f31188cf33cf91b621963565eda5cae8ffc62419aae4110a198f"
+        }
+      }
+    },
+    "esa_worldcover": {
+      "product": "ESA WorldCover 10m 2021 v200",
+      "tiles": ["ESA_WorldCover_10m_2021_v200_N21E111_Map.tif", "ESA_WorldCover_10m_2021_v200_N21E114_Map.tif"],
+      "year": 2021,
+      "version": "v200",
+      "download_date": "2026-11-30",
+      "spatial_resolution": "10m",
+      "native_crs": "EPSG:4326 (reprojected to EPSG:32649 nearest-neighbor)",
+      "urls": [
+        "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E111_Map.tif",
+        "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E114_Map.tif"
+      ],
+      "doi": "10.5281/zenodo.7254221",
+      "license": "CC BY 4.0",
+      "local_cached_file": {
+        "path": "data/raw/worldcover/shenzhen_worldcover_2021_v200_10m_utm49n.tif",
+        "sha256": "a1dd15eedb0616e2da33d04be61f9d8ab58ccdb4894d1d2c3c515621a75bb050"
+      }
+    },
+    "population_kontur": {
+      "product": "Kontur Population: Global Population Density for 400m H3 Hexagons (China subset)",
+      "filename": "kontur_population_CN_20231101.gpkg.gz",
+      "release_date": "2023-11-01",
+      "download_date": "2026-11-30",
+      "spatial_resolution": "H3 Resolution 8 (~400m hexagons, ~0.14 km²)",
+      "native_crs": "EPSG:3857 (projected to EPSG:32649 for exact area-weighted overlay)",
+      "url": "https://geodata-eu-central-1-kontur-public.s3.eu-central-1.amazonaws.com/kontur_datasets/kontur_population_CN_20231101.gpkg.gz",
+      "hdx_portal": "https://data.humdata.org/dataset/kontur-population-dataset",
+      "license": "CC BY 4.0",
+      "limitation_note": "深圳市域内累计人口 11,961,745 人（低于 2020 七普 1756 万常住人口，系全球开放人口降尺度模型在超高密城市常见低估现象，空间相对梯度可靠）",
+      "local_cached_file": {
+        "path": "data/raw/population/shenzhen_kontur_population_2023.gpkg",
+        "sha256": "4da44ad9769fd2d80b0182a74de2ae6987831c56bc8334e480bfa2c4fd442b70"
+      }
+    },
+    "elevation_nasadem": {
+      "product": "NASA NASADEM HGT V001 (SRTMGL1 V003 reprocessed 30m DEM)",
+      "tiles": ["NASADEM_HGT_n22e113", "NASADEM_HGT_n22e114"],
+      "version": "V001 (reprocessed SRTM 2000)",
+      "download_date": "2026-11-30",
+      "spatial_resolution": "1 arc-second (~30m)",
+      "native_crs": "EPSG:4326 / EGM96 (reprojected to EPSG:32649 30m bilinear)",
+      "stac_urls": [
+        "https://planetarycomputer.microsoft.com/api/stac/v1/collections/nasadem/items/NASADEM_HGT_n22e113",
+        "https://planetarycomputer.microsoft.com/api/stac/v1/collections/nasadem/items/NASADEM_HGT_n22e114"
+      ],
+      "license": "NASA Public Domain",
+      "local_cached_file": {
+        "path": "data/raw/dem/shenzhen_nasadem_30m_utm49n.tif",
+        "sha256": "e6dc6ceb18b95b99360d5963885decca83a138ec58e14d7c753e9b3aa760fdd6"
+      }
+    },
+    "administrative_boundaries": {
+      "product": "阿里云 DataV GeoAtlas 深圳市标准行政区划 (adcode 440300, 含 9 个区级政区)",
+      "download_date": "2026-11-30",
+      "url": "https://geo.datav.aliyun.com/areas_v3/bound/440300_full.json",
+      "native_crs": "EPSG:4326 (projected to EPSG:32649)",
+      "note": "注：民政部标准行政代码体系下大鹏新区计入龙岗区 (440307)；相比 geoBoundaries 2017 版 ADM2（仅含原特区内4区），DataV 完整覆盖全市 9 区",
+      "local_cached_file": {
+        "path": "data/raw/boundaries/shenzhen_440300_datav.geojson",
+        "sha256": "1daeb41ad0ab46ec00b63795d1461ecaf4f7af3488cd5ad8918ac481a5d7446e"
+      }
+    }
+  }
+}
