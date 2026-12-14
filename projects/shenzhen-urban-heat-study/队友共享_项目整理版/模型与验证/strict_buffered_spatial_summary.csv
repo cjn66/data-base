@@ -1,0 +1,5 @@
+﻿model,validation,mae_c,r2,modeling_grids
+hist_gradient_boosting,5 contiguous spatial regions + 3km training buffer,1.4105845467455256,0.810217989486483,7125
+random_forest,5 contiguous spatial regions + 3km training buffer,1.4128339318692553,0.8104084159128377,7125
+spline_additive,5 contiguous spatial regions + 3km training buffer,1.4906481564993186,0.7978556661678016,7125
+ridge_linear_baseline,5 contiguous spatial regions + 3km training buffer,1.813624775963984,0.7179791908881095,7125

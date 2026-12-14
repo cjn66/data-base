@@ -1,0 +1,4 @@
+from pathlib import Path
+import pandas as pd,matplotlib.pyplot as plt
+p=Path(__file__).resolve().parent;d=pd.read_csv(p/'ablation_folds.csv').pivot(index='fold',columns='model',values='mae');plt.rcParams['font.sans-serif']=['Microsoft YaHei','SimHei'];plt.rcParams['axes.unicode_minus']=False
+fig,ax=plt.subplots(figsize=(9,5),dpi=200); x=range(5);ax.plot(x,d['去除不透水面'],marker='o',lw=2,color='#d76b48',label='去除不透水面');ax.plot(x,d['四变量'],marker='o',lw=2,color='#168891',label='包含不透水面');ax.set_xticks(list(x),['区域1','区域2','区域3','区域4','区域5']);ax.set_ylabel('留出区域平均绝对误差 MAE（℃）');ax.set_title('消融实验：不透水面提高各空间区域预测准确度',loc='left',fontsize=15,weight='bold');ax.grid(axis='y',alpha=.2);ax.legend();fig.text(.1,.01,'单景 2023-06-02，五个连续空间留出区、3km缓冲；两组均为100棵树。非因果。',fontsize=9);fig.tight_layout(rect=(0,.06,1,1));fig.savefig(p/'消融实验_五个空间区域.png',bbox_inches='tight')
